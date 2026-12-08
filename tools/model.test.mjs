@@ -136,7 +136,7 @@ test('Закрытый отчёт держит только агрегаты и 
 
 test('Демо и его квиз пересчитываются из общей выгрузки', async () => {
   const from = (file) => readFile(new URL(file,import.meta.url),'utf8').then(JSON.parse);
-  const [chat,cfg,rendered]=await Promise.all([from('../examples/demo-result.json'),from('../examples/demo-settings.json'),from('../site/report.json')]);
+  const [chat,cfg,rendered]=await Promise.all([from('../examples/demo-result.json'),from('../examples/demo-settings.json'),from('../examples/demo-report.json')]);
   const r=buildReport(chat,cfg,{mode:'demo'});
   assert.deepEqual(rendered,r);
   assert.equal(r.total,8200);
@@ -232,7 +232,7 @@ test('Склонения, варианты квиза, вердикт, ничь�
   assert.equal(plural(321,'активный день','активных дня','активных дней'),'активный день');
   assert.equal(plural(12.5,'символ','символа','символов'),'символа');
 
-  const demo = JSON.parse(await readFile(new URL('../site/report.json',import.meta.url),'utf8'));
+  const demo = JSON.parse(await readFile(new URL('../examples/demo-report.json',import.meta.url),'utf8'));
   const stats = Object.fromEntries(summaryStats(demo).map(([val,label]) => [label,val]));
   assert.equal(stats['активный день'],'321');
   assert.ok(!demo.language.topWords.some(([w]) => w === 'давайте' || w === 'пока'));
@@ -378,7 +378,7 @@ test('Топ-4 популярных гифок, 2–4 места в номина
   assert.ok(p.records.gif.top.every((item) => item.path === ''));
   assert.doesNotMatch(JSON.stringify(p), /video\/g/);
 
-  const demo = JSON.parse(await readFile(new URL('../site/report.json', import.meta.url), 'utf8'));
+  const demo = JSON.parse(await readFile(new URL('../examples/demo-report.json', import.meta.url), 'utf8'));
   assert.equal(demo.records.gif.top.length, 4);
   const demoGif = nominations(demo).find((a) => a.key === 'gif');
   assert.equal(demoGif.runners.length, 3);
@@ -405,7 +405,7 @@ test('Пиковый день: первое сообщение дня и при�
   assert.equal(p.peak.start, undefined);
   assert.doesNotMatch(JSON.stringify(p), /С чего всё началось/);
 
-  const demo = JSON.parse(await readFile(new URL('../site/report.json', import.meta.url), 'utf8'));
+  const demo = JSON.parse(await readFile(new URL('../examples/demo-report.json', import.meta.url), 'utf8'));
   assert.ok(demo.peak?.start?.stamp?.startsWith(demo.peak.key));
 });
 
@@ -414,7 +414,7 @@ test('Квиз идёт сразу после обложки и объясняе
   assert.equal(chapters[1][0], 'quiz');
   assert.equal(chapters[2][0], 'numbers');
 
-  const demo = JSON.parse(await readFile(new URL('../site/report.json', import.meta.url), 'utf8'));
+  const demo = JSON.parse(await readFile(new URL('../examples/demo-report.json', import.meta.url), 'utf8'));
   const questions = buildQuiz(demo);
   assert.equal(questions.length, 8);
   assert.ok(questions.every((q) => typeof q.context?.basis === 'string' && q.context.basis.length > 20));
@@ -453,7 +453,7 @@ test('Таймлайн года: хронология, реакции, отве�
   assert.deepEqual(p.timeline, []);
   assert.doesNotMatch(JSON.stringify(p), /Январский хит|Июньский тред|Ноябрьский суперхит/);
 
-  const demo = JSON.parse(await readFile(new URL('../site/report.json', import.meta.url), 'utf8'));
+  const demo = JSON.parse(await readFile(new URL('../examples/demo-report.json', import.meta.url), 'utf8'));
   assert.ok(demo.timeline.length >= 6);
   const items = timelineItems(demo, 'all');
   assert.ok(items.every((it, i) => i === 0 || it.visualPos >= items[i - 1].visualPos));

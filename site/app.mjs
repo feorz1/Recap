@@ -117,7 +117,9 @@ function nav(index) {
 function chrome(index) {
   const mode = report.mode === 'demo'
     ? '<span class="story-mode-full">Демо на вымышленных данных</span><span class="story-mode-short">Демо</span>'
-    : report.mode === 'local' ? 'Локальный отчёт' : 'Закрытый выпуск';
+    : report.mode === 'local'
+      ? (report === initial ? 'Итоги года' : 'Локальный отчёт')
+      : 'Закрытый выпуск';
   header.innerHTML = `<div class="story-header-inner">
     <nav class="story-progress" aria-label="Прогресс выпуска">${chapters.map(([id,title],i) =>
       `<a class="${i === 0 ? 'cover-step ' : ''}${i<index ? 'done' : ''}" href="#${id}" aria-label="${e(title)}" title="${e(title)}"${index === i ? ' aria-current="step"' : ''}></a>`).join('')}</nav>
@@ -447,7 +449,7 @@ function showImport(trigger) {
     </div>
     <div class="import-actions">
       <button class="button primary import-submit" type="submit">Рассчитать итоги ${icon('arrow', 18)}</button>
-      ${isLocal ? '<div class="import-secondary-row"><button class="button import-demo-btn" type="button" data-action="avatars">Настроить аватарки</button><button class="button import-demo-btn" type="button" data-action="demo">Вернуться к демо</button></div>' : ''}
+      ${isLocal ? `<div class="import-secondary-row"><button class="button import-demo-btn" type="button" data-action="avatars">Настроить аватарки</button>${report !== initial ? `<button class="button import-demo-btn" type="button" data-action="demo">${initial?.mode === 'demo' ? 'Вернуться к демо' : 'Вернуться к отчёту'}</button>` : ''}</div>` : ''}
     </div>
     <p class="muted import-status" id="import-status" role="status"></p>
   </form>`,trigger);

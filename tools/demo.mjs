@@ -153,6 +153,6 @@ const demo = buildReport(chat, settings, { mode: 'demo' });
 await Promise.all([
   writeFile(new URL('examples/demo-result.json', root), JSON.stringify(chat, null, 2)),
   writeFile(new URL('examples/demo-settings.json', root), JSON.stringify(settings, null, 2) + '\n'),
-  writeFile(new URL('site/report.json', root), JSON.stringify(demo)),
+  writeFile(new URL('examples/demo-report.json', root), JSON.stringify(demo)),
 ]);
 console.log(`${demo.total} сообщений, ${demo.people} участников, ${demo.activeDays} активных дней`);
